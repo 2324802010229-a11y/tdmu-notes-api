@@ -1,15 +1,15 @@
 require('dotenv').config();
-const mongoose = require('mongoose');
 const app = require('./app');
+const { connectDB } = require('./db');
 
-const PORT = process.env.PORT || 3000;
+const port = process.env.PORT || 3000;
 
-mongoose.connect(process.env.MONGODB_URI)
+connectDB(process.env.MONGODB_URI)
   .then(() => {
-    console.log('Đã kết nối thành công tới MongoDB Atlas!');
-    app.listen(PORT, () => console.log(`API đang chạy tại cổng ${PORT}`));
+    console.log('Đã kết nối MongoDB Atlas');
+    app.listen(port, () => console.log(`API đang chạy tại cổng ${port}`));
   })
   .catch((err) => {
-    console.error('Lỗi kết nối MongoDB:', err.message);
+    console.error('Lỗi kết nối MongoDB:', err);
     process.exit(1);
   });
